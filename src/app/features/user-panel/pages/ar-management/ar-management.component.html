@@ -1,3 +1,23 @@
-<section class="rounded-xl border border-default-stroke bg-white p-6">
+<section
+  class="rounded-xl border border-default-stroke bg-white p-6 flex items-center justify-between"
+>
   <h1 class="text-label-1 text-xl font-semibold">AR Management</h1>
+  <div class="flex items-center justify-end gap-4">
+  <app-button type="submit" variant="primary" size="sm" [fullWidth]="true" [loading]="loading">
+    Add New AR
+  </app-button>
+  <app-button type="submit" variant="primary" size="sm" [fullWidth]="true" [loading]="loading">
+    edit AR
+  </app-button>
+  </div>
 </section>
+
+<div class="pt-6">
+  <app-table
+    [columns]="columns"
+    [records]="records"
+    [totalRecords]="records.length"
+    [selectable]="true"
+    (action)="onAction($event)"
+  ></app-table>
+</div>
