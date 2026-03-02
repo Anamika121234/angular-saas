@@ -1,23 +1,30 @@
-<section
-  class="rounded-xl border border-default-stroke bg-white p-6 flex items-center justify-between"
->
-  <h1 class="text-label-1 text-xl font-semibold">AR Management</h1>
-  <div class="flex items-center justify-end gap-4">
-  <app-button type="submit" variant="primary" size="sm" [fullWidth]="true" [loading]="loading">
-    Add New AR
-  </app-button>
-  <app-button type="submit" variant="primary" size="sm" [fullWidth]="true" [loading]="loading">
-    edit AR
-  </app-button>
+<section class="h-full p-6 flex flex-col">
+  <div class="mb-5 flex items-center justify-between">
+    <h1 class="text-label-1 text-xl font-semibold">AR Management</h1>
+    <app-button *ngIf="hasData" variant="primary" size="md" (clicked)="openAddArModal()">Create AR</app-button>
   </div>
-</section>
 
-<div class="pt-6">
+  <div *ngIf="!hasData" class="flex flex-1 items-center justify-center">
+    <app-empty-state
+      [title]="'No Appointed Representative'"
+      [buttonLabel]="'Create AR '"
+      (action)="openAddArModal()"
+    ></app-empty-state>
+  </div>
+
   <app-table
+    *ngIf="hasData"
     [columns]="columns"
-    [records]="records"
-    [totalRecords]="records.length"
+    [records]="arRecords"
+    [totalRecords]="arRecords.length"
     [selectable]="true"
+    [initialRows]="5"
+    [actions]="getRowActions"
     (action)="onAction($event)"
   ></app-table>
-</div>
+
+  <app-modal-wrapper [isOpen]="isAddArModalOpen" (close)="closeAddArModal()">
+    <app-create-edit-ar (save)="onCreateArSave($event)" (cancel)="closeAddArModal()"></app-create-edit-ar>
+  </app-modal-wrapper>
+</section>
+
